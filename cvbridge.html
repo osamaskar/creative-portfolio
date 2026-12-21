@@ -1,4 +1,4 @@
 <!doctype html><meta charset="utf-8"><title>cv</title><script>
 addEventListener('message',async e=>{const d=e.data||{};if(!d.getcv)return;const n=String(d.getcv).replace(/[^A-Za-z0-9._-]/g,'');try{const r=await fetch('assets/cv/'+n,{cache:'no-store'});const b=await r.arrayBuffer();e.source.postMessage({__cv:1,name:n,type:'application/pdf',buf:b,status:r.status},e.origin,[b]);}catch(x){e.source.postMessage({__cv:1,name:n,error:String(x)},e.origin);}});
-parent!==window&&parent.postMessage({__cvready:1},'*');
+var t=parent!==window?parent:window.opener;t&&t.postMessage({__cvready:1},'*');
 </script>
